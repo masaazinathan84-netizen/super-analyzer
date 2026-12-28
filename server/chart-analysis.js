@@ -216,7 +216,7 @@ Do not claim guaranteed profits.
         body: JSON.stringify({
           model:
             process.env.OPENAI_VISION_MODEL ||
-            "gpt-6-astra",
+            "gpt-4.1",
 
           input: [
             {
@@ -258,7 +258,7 @@ Do not claim guaranteed profits.
 
     model:
       process.env.OPENAI_VISION_MODEL ||
-      "gpt-6-astra",
+      "gpt-4.1",
 
   analysis:
   typeof result.output_text === "string" &&
