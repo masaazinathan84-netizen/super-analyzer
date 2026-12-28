@@ -126,106 +126,26 @@ navButtons.forEach(
 
 
 /* ================================
-   AI DEMO ANALYSIS
+   CHART ANALYSIS
 ================================ */
 
 if (runButton) {
-
-  runButton.addEventListener(
-    "click",
-    runAnalysis
-  );
-
-}
-
-
-async function runAnalysis() {
-
-  runButton.disabled = true;
-
-  runButton.textContent =
-    "Analyzing...";
-
-
-  if (consensus) {
-    consensus.textContent =
-      "Scanning";
-  }
-
-
-  if (bias) {
-    bias.textContent =
-      "ANALYZING";
-  }
-
-
-  if (analysisText) {
-
-    analysisText.textContent =
-      "Scanning technical structure, liquidity, volatility, market context, news and multi-timeframe conditions...";
-
-  }
-
-
-  await wait(900);
-
-
-  if (analysisText) {
-
-    analysisText.textContent =
-      "AI reasoning layers are comparing evidence and preparing bull, base and bear scenarios.";
-
-  }
-
-
-  await wait(900);
-
-
-  if (consensus) {
-    consensus.textContent =
-      "Neutral";
-  }
-
-
-  if (bias) {
-    bias.textContent =
-      "NEUTRAL";
-  }
-
-
-  if (analysisText) {
-
-    analysisText.textContent =
-      "Analysis complete. No live provider data is connected yet. Production mode will use real-time market data and connected AI providers.";
-
-  }
-
-
-  runButton.disabled = false;
-
-  runButton.textContent =
-    "Run AI Analysis";
-
-}
-
-
-/* ================================
-   UTILITY
-================================ */
-
-function wait(milliseconds) {
-
-  return new Promise(
-    (resolve) => {
-
-      setTimeout(
-        resolve,
-        milliseconds
-      );
-
+  runButton.addEventListener("click", () => {
+    const analystNav = document.querySelector('[data-section="analyst"]');
+    if (analystNav) analystNav.click();
+    const upload = document.getElementById("chartImageInput");
+    if (upload) upload.focus();
+    if (analysisText) {
+      analysisText.textContent =
+        "Upload a chart in Chart Intelligence to request an AI vision analysis. Live market scanning is not enabled until a market-data provider is configured.";
     }
-  );
+  });
+}
 
+if (window.ChartUploadController) {
+  window.ChartUploadController.initialize();
+} else {
+  console.error("Chart upload controller did not load.");
 }
 
 
