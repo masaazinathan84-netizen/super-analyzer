@@ -15,6 +15,11 @@ const ChartUploadController = {
       return;
     }
 
+    const clearButton = document.getElementById("clearChartImage");
+    if (clearButton) {
+      clearButton.addEventListener("click", () => this.clearImage());
+    }
+
     input.addEventListener(
       "change",
       (event) => {
@@ -102,6 +107,27 @@ const ChartUploadController = {
           error.message;
       }
     }
+  },
+
+  clearImage() {
+    this.selectedImage = null;
+    this.analysisResult = null;
+
+    const input = document.getElementById("chartImageInput");
+    const preview = document.getElementById("chartImagePreview");
+    const image = document.getElementById("chartPreviewImage");
+    const analyzeButton = document.getElementById("analyzeChartImage");
+    const status = document.getElementById("chartUploadStatus");
+    const resultBox = document.getElementById("chartAnalysisResult");
+    const resultText = document.getElementById("chartAnalysisText");
+
+    if (input) input.value = "";
+    if (image) image.removeAttribute("src");
+    if (preview) preview.hidden = true;
+    if (analyzeButton) analyzeButton.disabled = true;
+    if (status) status.textContent = "No chart selected.";
+    if (resultBox) resultBox.hidden = true;
+    if (resultText) resultText.textContent = "";
   },
 
   showPreview() {
