@@ -1,7 +1,7 @@
 {
   "appId": "com.superanalyzer.ai",
   "appName": "Super Analyzer",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
